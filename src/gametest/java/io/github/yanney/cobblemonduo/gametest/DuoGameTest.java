@@ -10,12 +10,15 @@ import com.cobblemon.mod.common.api.storage.party.NPCPartyStore;
 import com.cobblemon.mod.common.battles.BattleBuilder;
 import com.cobblemon.mod.common.battles.BattleFormat;
 import com.cobblemon.mod.common.battles.BattleRegistry;
+import com.cobblemon.mod.common.battles.BattleSide;
 import com.cobblemon.mod.common.battles.BattleStartResult;
 import com.cobblemon.mod.common.battles.BattleTypes;
 import com.cobblemon.mod.common.battles.PassActionResponse;
 import com.cobblemon.mod.common.battles.ShowdownActionRequest;
 import com.cobblemon.mod.common.battles.SuccessfulBattleStart;
+import com.cobblemon.mod.common.battles.actor.PlayerBattleActor;
 import com.cobblemon.mod.common.battles.ai.RandomBattleAI;
+import com.cobblemon.mod.common.entity.npc.NPCBattleActor;
 import com.cobblemon.mod.common.entity.npc.NPCEntity;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import io.github.yanney.cobblemonduo.CobblemonDuo;
@@ -68,6 +71,39 @@ public class DuoGameTest implements FabricGameTest {
             CobblemonDuo.LOGGER.info("Journal du combat :\n{}", String.join("\n", log));
             helper.assertTrue(log.contains("|gametype|doubles"), "Showdown n'a pas joué en duo");
             helper.assertTrue(log.stream().anyMatch(line -> line.startsWith("|win|")), "personne n'a gagné");
+        }).thenSucceed();
+    }
+
+    /** Deux joueurs contre deux dresseurs, un Pokémon chacun : le combat des arènes du Soul Link. */
+    @GameTest(template = EMPTY_STRUCTURE, batch = "multi", timeoutTicks = 1_000_000)
+    public void twoPlayersAgainstTwoTrainers(GameTestHelper helper) {
+        floor(helper);
+        List<ServerPlayer> players = List.of(player(helper, new BlockPos(1, 1, 2), TEAM.subList(0, 2)),
+                player(helper, new BlockPos(1, 1, 5), TEAM.subList(2, 4)));
+        List<NPCEntity> npcs = List.of(trainer(helper, TEAM.subList(0, 2), new BlockPos(6, 1, 2)),
+                trainer(helper, TEAM.subList(2, 4), new BlockPos(6, 1, 5)));
+        BattleSide playerSide = new BattleSide(players.stream().map(player -> new PlayerBattleActor(player.getUUID(),
+                Cobblemon.INSTANCE.getStorage().getParty(player).toBattleTeam(false, false, null))).toArray(BattleActor[]::new));
+        BattleSide npcSide = new BattleSide(npcs.stream().map(npc -> new NPCBattleActor(npc, npc.getParty(), 5)).toArray(BattleActor[]::new));
+        PokemonBattle battle = started(helper, BattleRegistry.startBattle(BattleFormat.Companion.getGEN_9_MULTI(), playerSide, npcSide, false),
+                players.getFirst());
+        helper.assertTrue(battle.getFormat().getBattleType() == BattleTypes.INSTANCE.getMULTI(), "le format du combat a été changé");
+        npcs.forEach(npc -> {
+            String ai = ((AIBattleActor) battle.getActor(npc.getUUID())).getBattleAI().getClass().getSimpleName();
+            helper.assertTrue(ai.equals("RunBunAI"), "l'IA du dresseur est " + ai);
+        });
+        long start = System.nanoTime();
+        helper.startSequence().thenWaitUntil(() -> {
+            players.forEach(player -> player.serverLevel().getChunkSource().move(player));
+            players.forEach(DuoGameTest::playRandomly);
+            helper.assertTrue(battle.getEnded() || refusal(battle) != null
+                    || System.nanoTime() - start > BATTLE_LIMIT.toNanos(), "combat en cours");
+        }).thenExecute(() -> {
+            helper.assertTrue(refusal(battle) == null, "Showdown a refusé un choix : " + refusal(battle));
+            helper.assertTrue(battle.getEnded(), "le combat n'est pas fini après " + BATTLE_LIMIT);
+            npcs.forEach(NPCEntity::discard);
+            players.forEach(SimulatedPlayer::leave);
+            CobblemonDuo.LOGGER.info("Combat à quatre dresseurs fini en {} tours", battle.getTurn());
         }).thenSucceed();
     }
 
@@ -141,9 +177,13 @@ public class DuoGameTest implements FabricGameTest {
     }
 
     private static NPCEntity trainer(GameTestHelper helper, List<String> team) {
+        return trainer(helper, team, new BlockPos(6, 1, 4));
+    }
+
+    private static NPCEntity trainer(GameTestHelper helper, List<String> team, BlockPos pos) {
         NPCEntity npc = new NPCEntity(helper.getLevel());
         npc.setNpc(NPCClasses.getByIdentifier(CobblemonDuo.id("trainer")));
-        npc.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(6, 1, 4))));
+        npc.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(pos)));
         npc.initialize(LEVEL);
         NPCPartyStore party = new NPCPartyStore(npc);
         team.forEach(line -> party.add(PokemonProperties.Companion.parse(line + " level=" + LEVEL).create()));

@@ -20,4 +20,7 @@
 - **Combat entre deux PNJ** : si les deux répondent dans le même tick, le choix du second est effacé et le combat se fige. L'un doit répondre au tick suivant (`DuelGameTest.PatientActor`).
 - **Deux Téracristallisations ou Dynamax au même tour** : l'IA Run and Bun peut les demander, Showdown refuse tout le tour (`[Invalid choice]`) et le combat se fige. `TrainerChoices` n'en garde qu'une.
 - `[Invalid choice] Can't choose for Team Preview` au début d'un combat : sans effet, Cobblemon le provoque à chaque fois.
-- **`onEachTick` et un grand `timeoutTicks`** : GameTest prépare une entrée par tick possible et les relit toutes à chaque tick, donc le serveur rampe. `startSequence().thenWaitUntil(...)` n'a pas ce problème (mesure de l'IA : de 50 secondes par tour à moins d'une).
+- **`onEachTick` et un grand `timeoutTicks`** : GameTest prépare une entrée par tick possible et les relit toutes à chaque tick, donc le serveur rampe. Utiliser `startSequence().thenWaitUntil(...)`.
+- **Combat figé au tour 0 en test** : la sortie d'un Pokémon est minutée par l'entité elle-même (`PokemonEntity.after`). Un serveur de test a une distance de simulation nulle : si le Pokémon tombe hors d'un morceau de monde simulé, il ne finit jamais de sortir. Appeler `getPlayerList().setSimulationDistance(10)` (voir `DuelGameTest`). Un vrai jeu simule plusieurs morceaux de monde autour du joueur.
+- **`blockGimmick(DYNAMAX)` ne suffit pas** : `maxMoves` reste rempli et Cobblemon croit le Dynamax en cours. Appeler aussi `setMaxMoves(null)`.
+- **Remplacement forcé** : l'IA peut envoyer un Pokémon pour une place qui n'est pas demandée, et le combat se fige. Corrigé par `TrainerChoices.onlyAskedSwitches`.

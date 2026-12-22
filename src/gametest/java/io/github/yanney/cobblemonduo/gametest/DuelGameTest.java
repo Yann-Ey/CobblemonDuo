@@ -53,12 +53,9 @@ public class DuelGameTest implements FabricGameTest {
             helper.succeed();
             return;
         }
-        for (int lane = 0; lane < AT_ONCE; lane++) {
-            for (int side = 0; side <= 6; side += 6) {
-                BlockPos pos = helper.absolutePos(new BlockPos(lane % 4 * SPACING + side, 1, lane / 4 * SPACING));
-                helper.getLevel().setChunkForced(pos.getX() >> 4, pos.getZ() >> 4, true);
-            }
-        }
+        // Un serveur de test ne simule aucun morceau de monde autour des joueurs : un Pokémon qui sort y resterait figé.
+        helper.getLevel().getServer().getPlayerList().setViewDistance(10);
+        helper.getLevel().getServer().getPlayerList().setSimulationDistance(10);
         // Sans joueur à côté, les Pokémon ne bougent plus et Cobblemon attend chaque animation jusqu'au délai maximal.
         ServerPlayer witness = SimulatedPlayer.join(helper, new BlockPos(3, 1, 1));
         Map<PokemonBattle, NPCEntity> running = new HashMap<>();
@@ -83,7 +80,7 @@ public class DuelGameTest implements FabricGameTest {
             List<Runnable> due = new ArrayList<>(ANSWERS);
             ANSWERS.clear();
             due.forEach(Runnable::run);
-            // Un combat simulé sur trois environ ne démarre pas (sortie des Pokémon jamais finie, avant tout choix d'une IA) : on le rejoue.
+            // Filet de sécurité : un combat qui ne démarre pas est rejoué, et compté.
             for (PokemonBattle battle : List.copyOf(running.keySet())) {
                 if (battle.getTurn() == 0 && System.nanoTime() - begun.get(battle) > START_LIMIT.toNanos()) {
                     neverBegan[0]++;
