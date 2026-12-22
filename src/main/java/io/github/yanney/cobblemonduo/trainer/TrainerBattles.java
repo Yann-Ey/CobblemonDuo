@@ -66,9 +66,13 @@ public final class TrainerBattles {
         npc.setNpc(npcClass);
         npc.moveTo(pos.x, pos.y, pos.z, yaw, 0F);
         npc.setYHeadRot(yaw);
+        npc.setYBodyRot(yaw);
         npc.initialize(level);
         npc.setSkill(SKILL);
         npc.setCustomName(Component.literal(trainer.name));
+        // La tenue porte le nom du dresseur ; sans tenue à ce nom, il garde celle par défaut.
+        npc.getAppliedAspects().add(trainer.id);
+        npc.updateAspects();
         npc.addTag(TAG);
         npc.setPersistenceRequired();
         NPCPartyStore party = new NPCPartyStore(npc);

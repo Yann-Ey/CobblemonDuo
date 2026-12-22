@@ -1,11 +1,15 @@
 package io.github.yanney.cobblemonduo.gametest;
 
+import com.cobblemon.mod.common.entity.npc.NPCEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
+import io.github.yanney.cobblemonduo.CobblemonDuo;
 import io.github.yanney.cobblemonduo.config.DuoConfig;
 import io.github.yanney.cobblemonduo.trainer.TrainerBattles;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +45,21 @@ public class TeamGameTest implements FabricGameTest {
             }
         }
         helper.assertTrue(problems.isEmpty(), String.join(" ; ", problems));
+        helper.succeed();
+    }
+
+    /** Vu dans un vrai jeu : sans apparence déclarée, Cobblemon affiche une peluche à la place du dresseur. */
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void everyTrainerHasItsOutfit(GameTestHelper helper) {
+        for (DuoConfig.Trainer trainer : DuoConfig.get().trainers) {
+            NPCEntity npc = TrainerBattles.spawn(helper.getLevel(), Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 1, 1))),
+                    0F, trainer, 50);
+            helper.assertTrue(npc.getResourceIdentifier().equals(CobblemonDuo.id("trainer")), "apparence : " + npc.getResourceIdentifier());
+            helper.assertTrue(npc.getAspects().contains(trainer.id), "tenue non portée : " + trainer.id);
+            helper.assertTrue(TeamGameTest.class.getResource("/assets/cobblemonduo/textures/npcs/trainer/" + trainer.id + ".png") != null,
+                    "tenue absente : " + trainer.id);
+            npc.discard();
+        }
         helper.succeed();
     }
 }

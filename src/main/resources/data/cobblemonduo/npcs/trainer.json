@@ -1,4 +1,5 @@
 {
+    "resourceIdentifier": "cobblemonduo:trainer",
     "canDespawn": false,
     "hitbox": "player",
     "names": [

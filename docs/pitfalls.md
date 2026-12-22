@@ -24,3 +24,5 @@
 - **Combat figé au tour 0 en test** : la sortie d'un Pokémon est minutée par l'entité elle-même (`PokemonEntity.after`). Un serveur de test a une distance de simulation nulle : si le Pokémon tombe hors d'un morceau de monde simulé, il ne finit jamais de sortir. Appeler `getPlayerList().setSimulationDistance(10)` (voir `DuelGameTest`). Un vrai jeu simule plusieurs morceaux de monde autour du joueur.
 - **`blockGimmick(DYNAMAX)` ne suffit pas** : `maxMoves` reste rempli et Cobblemon croit le Dynamax en cours. Appeler aussi `setMaxMoves(null)`.
 - **Remplacement forcé** : l'IA peut envoyer un Pokémon pour une place qui n'est pas demandée, et le combat se fige. Corrigé par `TrainerChoices.onlyAskedSwitches`.
+- **Dresseur affiché en peluche** : sans `resourceIdentifier` dans `npcs/trainer.json`, Cobblemon prend le modèle `dummy`. Invisible sur un serveur de test. Les tenues sont dessinées par `tools/skins/make_skins.py`, et l'aspect du PNJ porte le nom du dresseur.
+- **PNJ de profil** : `setYHeadRot` ne tourne que la tête, il faut aussi `setYBodyRot`.
