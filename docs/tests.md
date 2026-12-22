@@ -2,7 +2,7 @@
 
 ## Automatiques
 - `./gradlew test` : calcul des dégâts et choix de la meilleure paire d'actions.
-- `./gradlew runGametest` : dresseur en duo joué jusqu'au bout, deux joueurs contre deux dresseurs joué jusqu'au bout, sauvage en 1 contre 1, joueur avec un seul Pokémon, duel entre joueurs, équipes de dresseurs valides.
+- `./gradlew runGametest` : dresseur en duo joué jusqu'au bout, deux joueurs contre deux dresseurs joué jusqu'au bout, sauvage en 1 contre 1, joueur avec un seul Pokémon, duel entre joueurs, équipes de dresseurs valides. Pour l'aventure, avec le vrai mod des villes : limite à chaque badge, expérience et bonbons arrêtés à la limite, capture refusée au-dessus, équipes des 8 champions à chaque palier, combat de champion lancé en duo par le script du mod des villes et badge compté.
 - `./gradlew runGametest -Pduel=200` : mesure du mode cheaté (hors CI, environ 5 minutes).
 
 ## Mesure du mode cheaté (22/12/2026)
@@ -29,6 +29,13 @@ Environ 37 combats par équipe : trop peu pour conclure équipe par équipe, mai
 - [x] Chaque dresseur a sa tenue et fait face au joueur. Les deux étaient faux avant cet essai (peluche, corps de profil).
 - [x] Un Pokémon sauvage reste en 1 contre 1.
 
+## Aventure vue dans un vrai jeu (22/12/2026, un joueur piloté, version 0.2.0)
+- [x] Argenta apparaît dans un monde normal, avec son arène et Pierre.
+- [x] Pierre se bat en duo avec notre équipe, niveaux 14 et 15. Deux combats joués au hasard jusqu'au bout : une défaite avec des Pokémon de base, une victoire avec une équipe eau et plante.
+- [x] La victoire donne le badge et la limite passe de 15 à 22. `/duo badges` et le titre s'affichent.
+
 ## Pas encore vu
 - [ ] Un duel entre deux vrais joueurs.
 - [ ] La difficulté ressentie par un vrai joueur, et le son.
+- [ ] Les sept autres arènes, la Ligue, et une aventure entière.
+- [ ] Une capture refusée pendant un combat (testée hors combat seulement).

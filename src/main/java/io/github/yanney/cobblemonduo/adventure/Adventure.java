@@ -80,6 +80,8 @@ public final class Adventure {
         if (before == null) {
             player.sendSystemMessage(Component.translatable("message.cobblemonduo.welcome", cap).withStyle(ChatFormatting.GRAY));
         } else if (cap > before && before != LevelCap.NONE) {
+            // Dans le chat aussi : après une arène, le dialogue du champion s'ouvre par-dessus le titre.
+            player.sendSystemMessage(Component.translatable("message.cobblemonduo.new_cap", cap).withStyle(ChatFormatting.GOLD));
             player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("message.cobblemonduo.new_cap", cap)
                     .withStyle(ChatFormatting.GOLD)));
             player.connection.send(new ClientboundSetSubtitleTextPacket(LevelCap.isChampion(player)

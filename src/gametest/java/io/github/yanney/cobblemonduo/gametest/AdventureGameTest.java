@@ -1,6 +1,7 @@
 package io.github.yanney.cobblemonduo.gametest;
 
 import com.bedrockk.molang.runtime.MoLangRuntime;
+import com.bedrockk.molang.runtime.value.DoubleValue;
 import com.bedrockk.molang.runtime.value.StringValue;
 import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.CobblemonEntities;
@@ -41,6 +42,8 @@ import java.util.regex.Pattern;
 /** L'aventure avec le vrai mod des villes : limite de niveau, badges, et équipes de ses champions. */
 public class AdventureGameTest implements FabricGameTest {
     private static final List<String> LEADERS = List.of("brock", "misty", "lt_surge", "erika", "koga", "sabrina", "blaine", "clair");
+    /** Niveau minimum donné à chacun par le mod des villes (dialogues), que la limite doit remplacer. */
+    private static final List<Integer> THEIR_MINIMUM = List.of(15, 25, 35, 45, 65, 55, 75, 75);
     private static final BlockPos PLAYER = new BlockPos(1, 1, 4);
     private static final BlockPos OPPONENT = new BlockPos(6, 1, 4);
 
@@ -129,6 +132,13 @@ public class AdventureGameTest implements FabricGameTest {
             }
             LevelCap.toggle(player, config.badges.get(badges).advancement);
         }
+        // La Ligue garde ses équipes, mais son niveau minimum (85) doit redescendre à la limite (70).
+        NPCEntity elite = npc(helper, "elite_lance");
+        elite.getData().getMap().put("min_level", new DoubleValue(85));
+        List<Integer> levels = new ArrayList<>();
+        elite.getPartyForChallenge(List.of(player)).forEach(pokemon -> levels.add(pokemon.getLevel()));
+        helper.assertTrue(levels.size() == 6 && levels.stream().allMatch(level -> level == 69 || level == 70), "Conseil des 4 : " + levels);
+        elite.discard();
         SimulatedPlayer.leave(player);
         helper.succeed();
     }
@@ -165,11 +175,17 @@ public class AdventureGameTest implements FabricGameTest {
     }
 
     private static NPCEntity leader(GameTestHelper helper, String leader) {
+        NPCEntity npc = npc(helper, "leader_" + leader);
+        npc.getData().getMap().put("min_level", new DoubleValue(THEIR_MINIMUM.get(LEADERS.indexOf(leader))));
+        return npc;
+    }
+
+    private static NPCEntity npc(GameTestHelper helper, String trainerId) {
         NPCEntity npc = new NPCEntity(helper.getLevel());
         npc.setNpc(NPCClasses.getByIdentifier(ResourceLocation.parse("ccs:npc")));
         npc.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(OPPONENT)));
         npc.initialize(1);
-        npc.getData().getMap().put("trainer_id", new StringValue("leader_" + leader));
+        npc.getData().getMap().put("trainer_id", new StringValue(trainerId));
         helper.getLevel().addFreshEntity(npc);
         return npc;
     }

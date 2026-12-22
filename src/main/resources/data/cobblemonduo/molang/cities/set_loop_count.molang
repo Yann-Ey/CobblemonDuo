@@ -13,6 +13,8 @@ t.cap > 0 ? {
 			v.min_level = t.cap;
 		};
 	};
+	'Le script appelant a déjà calculé son niveau avec l ancien minimum.';
+	v.base_level = math.max(v.min_level, q.player.party.highest_level);
 };
 
 t.level = math.max(v.min_level, q.player.party.highest_level);

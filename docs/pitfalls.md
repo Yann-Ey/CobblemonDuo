@@ -26,3 +26,15 @@
 - **Remplacement forcé** : l'IA peut envoyer un Pokémon pour une place qui n'est pas demandée, et le combat se fige. Corrigé par `TrainerChoices.onlyAskedSwitches`.
 - **Dresseur affiché en peluche** : sans `resourceIdentifier` dans `npcs/trainer.json`, Cobblemon prend le modèle `dummy`. Invisible sur un serveur de test. Les tenues sont dessinées par `tools/skins/make_skins.py`, et l'aspect du PNJ porte le nom du dresseur.
 - **PNJ de profil** : `setYHeadRot` ne tourne que la tête, il faut aussi `setYBodyRot`.
+
+## Remplacer un script d'un autre mod
+Redéfinir le fichier `data/ccs/molang/...` dans notre mod ne marche pas à coup sûr : l'ordre des données entre deux mods n'est pas garanti (constaté en GameTest avec un paquet intégré, c'est la version de l'autre mod qui gagnait). `Adventure` remplace donc les scripts après chaque chargement de Cobblemon.
+
+## Refuser une capture en combat
+`THROWN_POKEBALL_HIT` arrive après que Cobblemon a dépensé le tour du joueur. Pour refuser sans pénalité, il faut agir avant : `EmptyPokeBallEntityMixin`.
+
+## Refuser de l'expérience
+Annuler `EXPERIENCE_GAINED_EVENT_PRE` au lieu de mettre l'expérience à zéro : le bonbon n'est alors pas consommé.
+
+## Loom et Lithostitched
+Lithostitched 1.8 déclare ses accès au format « classTweaker v2 » : il faut Loom 1.16 ou plus (ici 1.17.21, avec Gradle 9.5). Sa bibliothèque apollib est imbriquée, donc à ajouter à la main en dev.
