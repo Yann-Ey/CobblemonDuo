@@ -9,5 +9,17 @@
   "command.cobblemonduo.hover": "Click to change. Applies to the next battle.",
   "command.cobblemonduo.trainers": "Trainers to challenge:",
   "command.cobblemonduo.unknown_trainer": "Unknown trainer.",
-  "command.cobblemonduo.battle_failed": "The battle could not start (you need at least one healthy Pokémon)."
+  "command.cobblemonduo.battle_failed": "The battle could not start (you need at least one healthy Pokémon).",
+  "command.cobblemonduo.limite": "Level cap based on badges",
+  "command.cobblemonduo.badges": "» Show my badges and level cap",
+  "command.cobblemonduo.unknown_badge": "Unknown badge, or the cities mod is missing.",
+  "message.cobblemonduo.capped": "%s is at the cap (level %s). Win a badge to keep going!",
+  "message.cobblemonduo.capture_refused": "Level %s: too strong for you. Your cap is %s.",
+  "message.cobblemonduo.welcome": "Level cap: %s. Type /duo badges to see your adventure.",
+  "message.cobblemonduo.new_cap": "Level cap: %s",
+  "message.cobblemonduo.badge_count": "Badges: %s of %s",
+  "message.cobblemonduo.champion": "You are the League Champion!",
+  "message.cobblemonduo.cap": "Your level cap: %s",
+  "message.cobblemonduo.no_cap": "Level cap disabled",
+  "message.cobblemonduo.no_gyms": "No gyms: install Cobblemon Cities & Structures for the adventure."
 }

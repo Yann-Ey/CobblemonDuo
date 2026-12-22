@@ -1,0 +1,23 @@
+'Distorsion : ses Pokémon les plus lents jouent en premier.';
+v.pokeball = 'luxury_ball';
+t.level = math.max(v.min_level, q.player.party.highest_level);
+
+t.level < 35 ? {
+	v.loop_count = 4;
+	return q.array(
+		'slowpoke ability=oblivious nature=relaxed held_item=cobblemon:eviolite moves=trickroom,confusion,waterpulse,protect',
+		'hatenna ability=magicbounce nature=quiet held_item=cobblemon:eviolite moves=trickroom,psybeam,disarmingvoice,protect',
+		'munna ability=telepathy nature=quiet held_item=cobblemon:oran_berry moves=psybeam,moonlight,yawn,protect',
+		'baltoy ability=levitate nature=quiet held_item=cobblemon:eviolite moves=rocktomb,psybeam,trickroom,protect'
+	);
+};
+
+v.loop_count = 6;
+return q.array(
+	'hatterene ability=magicbounce nature=quiet held_item=cobblemon:life_orb moves=dazzlinggleam,psychic,mysticalfire,trickroom',
+	'indeedee ability=psychicsurge nature=sassy held_item=cobblemon:sitrus_berry moves=followme,psychic,helpinghand,trickroom',
+	'slowking ability=regenerator nature=quiet held_item=cobblemon:assault_vest moves=psychic,scald,icebeam,flamethrower',
+	'conkeldurr ability=guts nature=brave held_item=cobblemon:flame_orb moves=drainpunch,facade,machpunch,rockslide',
+	'reuniclus ability=magicguard nature=quiet held_item=cobblemon:expert_belt moves=psychic,focusblast,shadowball,protect',
+	'alakazam ability=magicguard nature=timid held_item=cobblemon:focus_sash moves=psychic,dazzlinggleam,encore,protect'
+);

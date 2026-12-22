@@ -1,0 +1,19 @@
+'Remplace le script du même nom de Cobblemon Cities & Structures, appelé avant chaque équipe de champion, rival ou Rocket.';
+'Sans cela, les champions ont un niveau minimum fixe (jusqu à 85), hors de portée avec une limite de niveau.';
+t.trainer_id = q.run_script('ccs:get_trainer_id');
+t.cap = q.player.duo_level_cap;
+
+t.cap > 0 ? {
+	(q.is_included(t.trainer_id, 'leader_') || q.is_included(t.trainer_id, 'elite_')) ? {
+		v.min_level = t.cap;
+		v.level_variation_min = -1;
+		v.level_variation_max = 0;
+	} : {
+		v.min_level > t.cap ? {
+			v.min_level = t.cap;
+		};
+	};
+};
+
+t.level = math.max(v.min_level, q.player.party.highest_level);
+v.loop_count = t.level < 30 ? 4 : (t.level < 50 ? 5 : 6);

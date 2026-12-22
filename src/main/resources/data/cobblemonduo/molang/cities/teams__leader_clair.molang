@@ -1,0 +1,23 @@
+'Vent Arrière et Danse Draco : si elle prend l avance, c est fini.';
+v.pokeball = 'ultra_ball';
+t.level = math.max(v.min_level, q.player.party.highest_level);
+
+t.level < 35 ? {
+	v.loop_count = 4;
+	return q.array(
+		'dratini ability=shedskin nature=adamant held_item=cobblemon:eviolite moves=dragontail,extremespeed,thunderwave,protect',
+		'horsea ability=sniper nature=modest held_item=cobblemon:eviolite moves=twister,waterpulse,icywind,protect',
+		'gible ability=roughskin nature=jolly held_item=cobblemon:eviolite moves=bulldoze,dragonclaw,rockslide,protect',
+		'noibat ability=infiltrator nature=timid held_item=cobblemon:focus_sash moves=tailwind,gust,twister,protect'
+	);
+};
+
+v.loop_count = 6;
+return q.array(
+	'noivern ability=infiltrator nature=timid held_item=cobblemon:focus_sash moves=tailwind,dracometeor,hurricane,taunt',
+	'dragonite ability=multiscale nature=adamant held_item=cobblemon:lum_berry moves=dragondance,dragonclaw,extremespeed,icespinner',
+	'garchomp ability=roughskin nature=jolly held_item=cobblemon:life_orb moves=earthquake,dragonclaw,rockslide,protect',
+	'salamence ability=intimidate nature=adamant held_item=cobblemon:sitrus_berry moves=dualwingbeat,dragonclaw,tailwind,protect',
+	'kingdra ability=sniper nature=modest held_item=cobblemon:scope_lens moves=dracometeor,muddywater,icebeam,protect',
+	'dragapult ability=clearbody nature=jolly held_item=cobblemon:choice_band moves=dragondarts,phantomforce,uturn,suckerpunch'
+);
