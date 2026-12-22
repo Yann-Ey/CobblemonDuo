@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.yanney.cobblemonduo.gametest.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["WaitDispatchMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

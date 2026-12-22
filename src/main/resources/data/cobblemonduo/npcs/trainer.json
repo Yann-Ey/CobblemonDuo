@@ -1,0 +1,16 @@
+{
+    "canDespawn": false,
+    "hitbox": "player",
+    "names": [
+        "Dresseur"
+    ],
+    "interaction": {
+        "type": "none"
+    },
+    "battleConfiguration": {
+        "canChallenge": true
+    },
+    "isInvulnerable": true,
+    "isMovable": false,
+    "skill": 5
+}

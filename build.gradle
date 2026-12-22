@@ -1,0 +1,138 @@
+plugins {
+    id 'fabric-loom' version '1.11.8'
+    // Nécessaire pour que Loom remappe les métadonnées Kotlin de Cobblemon (sinon crash au lancement en dev)
+    id 'org.jetbrains.kotlin.jvm' version '2.4.20'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+sourceSets {
+    // Tests en jeu automatiques (Fabric GameTest) : serveur sans écran, lancé par la CI à chaque push.
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+loom {
+    mods {
+        "cobblemonduo" {
+            sourceSet sourceSets.main
+        }
+        "cobblemonduo-gametest" {
+            sourceSet sourceSets.gametest
+        }
+    }
+
+    runs {
+        gametest {
+            server()
+            name "Game Test"
+            vmArg "-Dfabric-api.gametest"
+            vmArg "-Dfabric-api.gametest.report-file=${project.layout.buildDirectory.get().asFile}/gametest/junit.xml"
+            // Mesure de l'IA, à la demande : ./gradlew runGametest -Pduel=32 (voir DuelGameTest).
+            vmArg "-Dcobblemonduo.duel=${project.findProperty('duel') ?: 0}"
+            runDir "build/gametest"
+            source sourceSets.gametest
+        }
+    }
+}
+
+configurations {
+    devServerExtra
+    owoNested
+}
+
+// owo-lib range ses bibliothèques (endec, jankson) dans ses jars imbriqués, que le mode dev ne charge pas : on les extrait.
+def extractOwoLibs = tasks.register('extractOwoLibs', Sync) {
+    from({ configurations.owoNested.collect { zipTree(it) } }) {
+        include 'META-INF/jars/*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('owo-libs')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc:fabric-language-kotlin:${project.kotlin_loader_version}"
+    modImplementation "maven.modrinth:cobblemon:${project.cobblemon_version}"
+    // Mega Showdown et ses dépendances : chargés en dev et dans les tests (vérifie que l'IA et Mega Showdown cohabitent),
+    // fournis par le modpack en vrai jeu. Aucun code du mod ne dépend de leurs classes.
+    modLocalRuntime "maven.modrinth:cobblemon-mega-showdown:${project.mega_showdown_version}"
+    modLocalRuntime "maven.modrinth:accessories:${project.accessories_version}"
+    modLocalRuntime "maven.modrinth:owo-lib:${project.owo_version}"
+    owoNested "maven.modrinth:owo-lib:${project.owo_version}"
+    localRuntime fileTree(layout.buildDirectory.dir('owo-libs')) { include '*.jar'; builtBy extractOwoLibs }
+    modLocalRuntime "maven.modrinth:architectury-api:${project.architectury_version}"
+    // L'IA « Run and Bun » (mod à part, obligatoire en jeu) : chargée en dev, jamais recopiée ni appelée directement.
+    modLocalRuntime "maven.modrinth:cobblemon-recobbled-advanced-trainer-ai:${project.runbun_ai_version}"
+    // Cobblemon 1.8 embarque GraalVM (combats Showdown) dans ses jars imbriqués, que le mode dev ne charge pas :
+    // on les ajoute au lancement en dev seulement (rien de plus dans notre jar).
+    localRuntime "org.graalvm.sdk:graal-sdk:22.3.0"
+    localRuntime "org.graalvm.js:js:22.3.0"
+    localRuntime "org.graalvm.truffle:truffle-api:22.3.0"
+    localRuntime "org.graalvm.regex:regex:22.3.0"
+    localRuntime "com.ibm.icu:icu4j:71.1"
+    // icu4j est une bibliothèque « client » de Minecraft : Loom l'enlève du serveur de dev. GraalVM en a besoin.
+    devServerExtra "com.ibm.icu:icu4j:73.2"
+
+    // Tests unitaires (logique pure, réglages) avec l'environnement Fabric chargé.
+    testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+}
+
+// owo-lib (dépendance de Mega Showdown) pose la question de l'EULA dans la console et bloque un serveur sans écran :
+// on écrit la réponse d'avance dans le dossier jetable des tests, comme tools/ci/server-smoke.sh.
+tasks.matching { it.name == 'runGametest' }.configureEach {
+    doFirst {
+        def eula = layout.buildDirectory.file('gametest/eula.txt').get().asFile
+        eula.parentFile.mkdirs()
+        eula.text = 'eula=true\n'
+        // Les réglages par défaut du code, pas ceux d'un test précédent.
+        delete layout.buildDirectory.file('gametest/config/cobblemonduo.json')
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+// Serveur de dev : on rajoute icu4j (voir devServerExtra) pour que les combats Cobblemon (GraalVM) démarrent.
+tasks.matching { it.name == "runServer" || it.name == "runGametest" }.configureEach {
+    classpath(configurations.devServerExtra)
+}

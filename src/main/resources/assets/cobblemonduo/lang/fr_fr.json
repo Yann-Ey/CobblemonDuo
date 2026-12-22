@@ -1,0 +1,13 @@
+{
+  "command.cobblemonduo.title": "Réglages de Cobblemon Duo (clique pour changer)",
+  "command.cobblemonduo.dresseurs": "Dresseurs en 2 contre 2",
+  "command.cobblemonduo.joueurs": "Joueurs en 2 contre 2",
+  "command.cobblemonduo.cheate": "IA cheatée (les deux Pokémon s'entraident)",
+  "command.cobblemonduo.dynamax": "Dresseurs qui dynamaxent",
+  "command.cobblemonduo.on": "[OUI]",
+  "command.cobblemonduo.off": "[NON]",
+  "command.cobblemonduo.hover": "Clique pour changer. S'applique au prochain combat.",
+  "command.cobblemonduo.trainers": "Dresseurs à défier :",
+  "command.cobblemonduo.unknown_trainer": "Dresseur inconnu.",
+  "command.cobblemonduo.battle_failed": "Le combat n'a pas pu démarrer (il te faut au moins un Pokémon debout)."
+}

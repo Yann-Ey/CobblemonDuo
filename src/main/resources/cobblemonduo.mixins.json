@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.yanney.cobblemonduo.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["AIBattleActorMixin", "BattleActorMixin", "BattleRegistryMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

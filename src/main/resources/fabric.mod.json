@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "cobblemonduo",
+  "version": "${version}",
+  "name": "Cobblemon Duo",
+  "description": "Tous les combats de dresseurs et de joueurs en 2 contre 2, avec l'IA de Pokémon Run and Bun et une vraie coordination entre les deux Pokémon du dresseur.",
+  "authors": ["Yann-Ey"],
+  "contact": { "sources": "https://github.com/Yann-Ey/CobblemonDuo" },
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": { "main": ["io.github.yanney.cobblemonduo.CobblemonDuo"] },
+  "mixins": ["cobblemonduo.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "cobblemon": ">=1.8.4",
+    "rbrctai": "*"
+  }
+}

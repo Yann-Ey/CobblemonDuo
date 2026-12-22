@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "cobblemonduo-gametest",
+  "version": "1.0.0",
+  "name": "Cobblemon Duo - tests en jeu",
+  "environment": "*",
+  "entrypoints": { "main": ["io.github.yanney.cobblemonduo.gametest.GameTestSetup"], "fabric-gametest": ["io.github.yanney.cobblemonduo.gametest.DuoGameTest", "io.github.yanney.cobblemonduo.gametest.TeamGameTest", "io.github.yanney.cobblemonduo.gametest.TrainerChoicesGameTest", "io.github.yanney.cobblemonduo.gametest.DuelGameTest"] },
+  "mixins": ["cobblemonduo-gametest.mixins.json"],
+  "depends": { "cobblemonduo": "*", "fabric-gametest-api-v1": "*" }
+}

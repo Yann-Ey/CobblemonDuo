@@ -1,0 +1,13 @@
+{
+  "command.cobblemonduo.title": "Cobblemon Duo settings (click to change)",
+  "command.cobblemonduo.dresseurs": "Trainers in 2 vs 2",
+  "command.cobblemonduo.joueurs": "Players in 2 vs 2",
+  "command.cobblemonduo.cheate": "Cheating AI (both Pokémon work together)",
+  "command.cobblemonduo.dynamax": "Trainers can Dynamax",
+  "command.cobblemonduo.on": "[YES]",
+  "command.cobblemonduo.off": "[NO]",
+  "command.cobblemonduo.hover": "Click to change. Applies to the next battle.",
+  "command.cobblemonduo.trainers": "Trainers to challenge:",
+  "command.cobblemonduo.unknown_trainer": "Unknown trainer.",
+  "command.cobblemonduo.battle_failed": "The battle could not start (you need at least one healthy Pokémon)."
+}
