@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.11.8'
+    id 'fabric-loom' version '1.17.21'
     // Nécessaire pour que Loom remappe les métadonnées Kotlin de Cobblemon (sinon crash au lancement en dev)
     id 'org.jetbrains.kotlin.jvm' version '2.4.20'
     id 'maven-publish'
@@ -84,6 +84,15 @@ dependencies {
     modLocalRuntime "maven.modrinth:architectury-api:${project.architectury_version}"
     // L'IA « Run and Bun » (mod à part, obligatoire en jeu) : chargée en dev, jamais recopiée ni appelée directement.
     modLocalRuntime "maven.modrinth:cobblemon-recobbled-advanced-trainer-ai:${project.runbun_ai_version}"
+    // Villes et arènes de Kanto (mod à part, facultatif) : chargées en dev et dans les tests, jamais recopiées.
+    modLocalRuntime "maven.modrinth:cobblemon-cities-structures:${project.cities_version}"
+    modLocalRuntime "maven.modrinth:cobblefurnies:${project.cobblefurnies_version}"
+    modLocalRuntime "maven.modrinth:athena-ctm:${project.athena_version}"
+    modLocalRuntime "maven.modrinth:cobbledollars:${project.cobbledollars_version}"
+    modLocalRuntime "maven.modrinth:lithostitched:${project.lithostitched_version}"
+    // Bibliothèques imbriquées dans le jar de Lithostitched, que le mode dev ne charge pas.
+    modLocalRuntime "maven.modrinth:apollib:${project.apollib_version}"
+    localRuntime "de.marhali:json5-java:3.0.0"
     // Cobblemon 1.8 embarque GraalVM (combats Showdown) dans ses jars imbriqués, que le mode dev ne charge pas :
     // on les ajoute au lancement en dev seulement (rien de plus dans notre jar).
     localRuntime "org.graalvm.sdk:graal-sdk:22.3.0"

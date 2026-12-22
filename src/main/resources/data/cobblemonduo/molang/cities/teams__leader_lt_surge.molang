@@ -1,0 +1,23 @@
+'Paratonnerre protège ses alliés pendant que Coup d Jus frappe tout le terrain.';
+v.pokeball = 'fast_ball';
+t.level = math.max(v.min_level, q.player.party.highest_level);
+
+t.level < 35 ? {
+	v.loop_count = 4;
+	return q.array(
+		'pikachu ability=lightningrod nature=timid held_item=cobblemon:light_ball moves=fakeout,thunderbolt,electroweb,protect',
+		'voltorb ability=static nature=timid held_item=cobblemon:focus_sash moves=electroweb,swift,thunderwave,protect',
+		'electrike ability=lightningrod nature=modest held_item=cobblemon:eviolite moves=discharge,swift,snarl,protect',
+		'magnemite ability=sturdy nature=modest held_item=cobblemon:eviolite moves=thundershock,flashcannon,thunderwave,protect'
+	);
+};
+
+v.loop_count = 6;
+return q.array(
+	'raichu ability=lightningrod nature=timid held_item=cobblemon:focus_sash moves=fakeout,thunderbolt,nuzzle,helpinghand',
+	'electabuzz ability=vitalspirit nature=bold held_item=cobblemon:eviolite moves=followme,discharge,thunderwave,protect',
+	'electivire ability=motordrive nature=adamant held_item=cobblemon:life_orb moves=wildcharge,icepunch,crosschop,protect',
+	'manectric ability=lightningrod nature=timid held_item=cobblemon:sitrus_berry moves=discharge,flamethrower,snarl,protect',
+	'magnezone ability=sturdy nature=modest held_item=cobblemon:assault_vest moves=thunderbolt,flashcannon,electroweb,triattack',
+	'jolteon ability=voltabsorb nature=timid held_item=cobblemon:magnet moves=discharge,shadowball,thunderwave,protect'
+);

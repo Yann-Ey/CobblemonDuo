@@ -1,0 +1,23 @@
+'Tempête de sable, Éboulement sur les deux adversaires, et un allié qui ne craint pas Séisme.';
+v.pokeball = 'heavy_ball';
+t.level = math.max(v.min_level, q.player.party.highest_level);
+
+t.level < 35 ? {
+	v.loop_count = 4;
+	return q.array(
+		'hippopotas ability=sandstream nature=careful held_item=cobblemon:oran_berry moves=bulldoze,rocktomb,yawn,protect',
+		'archen ability=defeatist nature=jolly held_item=cobblemon:focus_sash moves=rockslide,dualwingbeat,quickattack,protect',
+		'geodude ability=sturdy nature=adamant held_item=cobblemon:oran_berry moves=rockslide,bulldoze,protect,explosion',
+		'onix ability=sturdy nature=adamant held_item=cobblemon:eviolite moves=rockslide,bulldoze,bodypress,protect'
+	);
+};
+
+v.loop_count = 6;
+return q.array(
+	'tyranitar ability=sandstream nature=adamant held_item=cobblemon:assault_vest moves=rockslide,crunch,lowkick,icepunch',
+	'aerodactyl ability=unnerve nature=jolly held_item=cobblemon:focus_sash moves=tailwind,rockslide,dualwingbeat,protect',
+	'excadrill ability=sandrush nature=adamant held_item=cobblemon:life_orb moves=highhorsepower,ironhead,rockslide,protect',
+	'lycanroc ability=sandrush nature=jolly held_item=cobblemon:muscle_band moves=rockslide,accelerock,closecombat,protect',
+	'gigalith ability=sandstream nature=brave held_item=cobblemon:sitrus_berry moves=stoneedge,heavyslam,bodypress,wideguard',
+	'rhyperior ability=solidrock nature=adamant held_item=cobblemon:leftovers moves=rockslide,highhorsepower,icepunch,protect'
+);

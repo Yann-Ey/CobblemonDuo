@@ -157,7 +157,7 @@ public class DuoGameTest implements FabricGameTest {
         helper.assertTrue(actual.equals(type), "format du combat : " + actual);
     }
 
-    private static PokemonBattle started(GameTestHelper helper, BattleStartResult result, ServerPlayer player) {
+    static PokemonBattle started(GameTestHelper helper, BattleStartResult result, ServerPlayer player) {
         helper.assertTrue(result instanceof SuccessfulBattleStart, "le combat n'a pas démarré : " + result);
         PokemonBattle battle = BattleRegistry.INSTANCE.getBattleByParticipatingPlayer(player);
         helper.assertTrue(battle != null, "combat introuvable");
@@ -192,7 +192,7 @@ public class DuoGameTest implements FabricGameTest {
         return npc;
     }
 
-    private static void floor(GameTestHelper helper) {
+    static void floor(GameTestHelper helper) {
         for (int x = 0; x < 8; x++) {
             for (int z = 0; z < 8; z++) {
                 helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);

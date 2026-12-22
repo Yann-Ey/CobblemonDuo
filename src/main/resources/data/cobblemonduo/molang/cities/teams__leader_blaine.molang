@@ -1,0 +1,23 @@
+'Le soleil de Chartor renforce Éruption et Canicule, qui touchent tes deux Pokémon.';
+v.pokeball = 'ultra_ball';
+t.level = math.max(v.min_level, q.player.party.highest_level);
+
+t.level < 35 ? {
+	v.loop_count = 4;
+	return q.array(
+		'torkoal ability=drought nature=quiet held_item=cobblemon:charcoal_stick moves=ember,bulldoze,yawn,protect',
+		'growlithe ability=intimidate nature=adamant held_item=cobblemon:eviolite moves=flamewheel,bite,helpinghand,protect',
+		'ponyta ability=flashfire nature=jolly held_item=cobblemon:oran_berry moves=flamewheel,stomp,hypnosis,protect',
+		'magmar ability=flamebody nature=modest held_item=cobblemon:eviolite moves=incinerate,clearsmog,confuseray,protect'
+	);
+};
+
+v.loop_count = 6;
+return q.array(
+	'torkoal ability=drought nature=quiet held_item=cobblemon:charcoal_stick moves=eruption,heatwave,earthpower,protect',
+	'arcanine ability=intimidate nature=adamant held_item=cobblemon:sitrus_berry moves=flareblitz,extremespeed,closecombat,protect',
+	'charizard ability=solarpower nature=timid held_item=cobblemon:life_orb moves=heatwave,airslash,solarbeam,protect',
+	'exeggutor ability=chlorophyll nature=modest held_item=cobblemon:focus_sash moves=psychic,energyball,sleeppowder,protect',
+	'rapidash ability=flashfire nature=jolly held_item=cobblemon:lum_berry moves=flareblitz,highhorsepower,willowisp,protect',
+	'magmortar ability=vitalspirit nature=modest held_item=cobblemon:assault_vest moves=heatwave,thunderbolt,focusblast,scorchingsands'
+);

@@ -1,0 +1,23 @@
+'La pluie de Tarpaud double la vitesse de ses alliés.';
+v.pokeball = 'net_ball';
+t.level = math.max(v.min_level, q.player.party.highest_level);
+
+t.level < 35 ? {
+	v.loop_count = 4;
+	return q.array(
+		'politoed ability=drizzle nature=bold held_item=cobblemon:oran_berry moves=waterpulse,icywind,helpinghand,protect',
+		'lombre ability=swiftswim nature=modest held_item=cobblemon:eviolite moves=fakeout,waterpulse,megadrain,icywind',
+		'staryu ability=analytic nature=timid held_item=cobblemon:mystic_water moves=waterpulse,psybeam,swift,protect',
+		'psyduck ability=swiftswim nature=modest held_item=cobblemon:oran_berry moves=waterpulse,confusion,icywind,protect'
+	);
+};
+
+v.loop_count = 6;
+return q.array(
+	'politoed ability=drizzle nature=bold held_item=cobblemon:sitrus_berry moves=scald,icywind,helpinghand,protect',
+	'ludicolo ability=swiftswim nature=modest held_item=cobblemon:life_orb moves=fakeout,hydropump,energyball,icebeam',
+	'starmie ability=analytic nature=timid held_item=cobblemon:focus_sash moves=hydropump,thunderbolt,icebeam,protect',
+	'kingdra ability=swiftswim nature=modest held_item=cobblemon:choice_specs moves=muddywater,dracometeor,icebeam,hydropump',
+	'lapras ability=waterabsorb nature=modest held_item=cobblemon:assault_vest moves=freezedry,sparklingaria,icywind,thunderbolt',
+	'gyarados ability=intimidate nature=adamant held_item=cobblemon:lum_berry moves=waterfall,icefang,dragondance,protect'
+);

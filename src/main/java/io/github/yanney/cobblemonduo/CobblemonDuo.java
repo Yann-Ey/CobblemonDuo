@@ -1,5 +1,6 @@
 package io.github.yanney.cobblemonduo;
 
+import io.github.yanney.cobblemonduo.adventure.Adventure;
 import io.github.yanney.cobblemonduo.command.DuoCommand;
 import io.github.yanney.cobblemonduo.config.DuoConfig;
 import io.github.yanney.cobblemonduo.trainer.TrainerBattles;
@@ -30,6 +31,7 @@ public final class CobblemonDuo implements ModInitializer {
     public void onInitialize() {
         DuoConfig.load();
         TrainerBattles.register();
+        Adventure.register();
         DuoCommand.register();
         LOGGER.info("Cobblemon Duo chargé.");
     }

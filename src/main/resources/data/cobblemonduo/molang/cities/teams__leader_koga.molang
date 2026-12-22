@@ -1,0 +1,23 @@
+'Il empoisonne puis frappe deux fois plus fort, derrière Vent Arrière.';
+v.pokeball = 'dusk_ball';
+t.level = math.max(v.min_level, q.player.party.highest_level);
+
+t.level < 35 ? {
+	v.loop_count = 4;
+	return q.array(
+		'zubat ability=innerfocus nature=jolly held_item=cobblemon:focus_sash moves=tailwind,wingattack,poisonfang,protect',
+		'koffing ability=levitate nature=bold held_item=cobblemon:eviolite moves=sludge,willowisp,smog,protect',
+		'venonat ability=tintedlens nature=timid held_item=cobblemon:oran_berry moves=psybeam,acid,sleeppowder,protect',
+		'skorupi ability=sniper nature=adamant held_item=cobblemon:eviolite moves=poisonfang,knockoff,bugbite,protect'
+	);
+};
+
+v.loop_count = 6;
+return q.array(
+	'crobat ability=innerfocus nature=jolly held_item=cobblemon:focus_sash moves=tailwind,bravebird,crosspoison,taunt',
+	'weezing ability=levitate nature=bold held_item=cobblemon:black_sludge moves=sludgebomb,flamethrower,willowisp,protect',
+	'toxapex ability=merciless nature=calm held_item=cobblemon:sitrus_berry moves=toxic,venoshock,scald,recover',
+	'drapion ability=sniper nature=adamant held_item=cobblemon:scope_lens moves=crosspoison,nightslash,earthquake,protect',
+	'gengar ability=cursedbody nature=timid held_item=cobblemon:life_orb moves=sludgebomb,shadowball,icywind,protect',
+	'venomoth ability=tintedlens nature=timid held_item=cobblemon:lum_berry moves=quiverdance,bugbuzz,sludgebomb,sleeppowder'
+);

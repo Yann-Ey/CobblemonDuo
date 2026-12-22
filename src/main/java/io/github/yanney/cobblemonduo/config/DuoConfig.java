@@ -34,6 +34,18 @@ public final class DuoConfig {
     /** Les dresseurs peuvent dynamaxer. Désactivé : ça n'existe pas dans Run and Bun, et le joueur a besoin d'un objet pour le faire. */
     public boolean trainerDynamax = false;
 
+    /** Aventure : les Pokémon des joueurs s'arrêtent à un niveau qui monte avec les badges. Sans effet si aucune arène n'est installée. */
+    public boolean levelCap = true;
+
+    /** Limite de niveau avec 0 badge, 1 badge, 2 badges… */
+    public List<Integer> levelCaps = new ArrayList<>(List.of(15, 22, 28, 35, 42, 48, 54, 60, 70));
+
+    /** Badges de l'aventure. Par défaut, les arènes de Kanto du mod « Cobblemon Cities & Structures ». */
+    public List<Badge> badges = defaultBadges();
+
+    /** Progrès obtenu en battant la Ligue : il retire la limite. */
+    public String championAdvancement = "ccs:kanto/indigo_plateau/champion";
+
     /** Dresseurs lancés par {@code /duo dresseur <id>}. */
     public List<Trainer> trainers = defaultTrainers();
 
@@ -56,6 +68,41 @@ public final class DuoConfig {
             this.levelOffset = levelOffset;
             this.team = new ArrayList<>(List.of(team));
         }
+    }
+
+    /** Un badge : le progrès (« advancement ») qui le prouve et le texte montré au joueur. */
+    public static final class Badge {
+        /** Identifiant court, utilisé par la commande. */
+        public String id = "";
+        /** Nom affiché. */
+        public String name = "";
+        /** Progrès donné par la victoire contre le champion. */
+        public String advancement = "";
+
+        public Badge() {}
+
+        public Badge(String id, String name, String advancement) {
+            this.id = id;
+            this.name = name;
+            this.advancement = advancement;
+        }
+    }
+
+    /** Le badge {@code id}, ou {@code null}. */
+    public Badge badge(String id) {
+        return badges.stream().filter(badge -> badge.id.equals(id)).findFirst().orElse(null);
+    }
+
+    private static List<Badge> defaultBadges() {
+        return new ArrayList<>(List.of(
+                new Badge("roche", "Badge Roche : Pierre, à Argenta (Pewter City)", "ccs:kanto/pewter/brock"),
+                new Badge("cascade", "Badge Cascade : Ondine, à Azuria (Cerulean City)", "ccs:kanto/cerulean/misty"),
+                new Badge("foudre", "Badge Foudre : Major Bob, à Carmin-sur-Mer (Vermilion City)", "ccs:kanto/vermilion/lt_surge"),
+                new Badge("prisme", "Badge Prisme : Erika, à Céladopole (Celadon City)", "ccs:kanto/celadon/erika"),
+                new Badge("ame", "Badge Âme : Koga, à Parmanie (Fuchsia City)", "ccs:kanto/fuchsia/koga"),
+                new Badge("marais", "Badge Marais : Morgane, à Safrania (Saffron City)", "ccs:kanto/saffron/sabrina"),
+                new Badge("volcan", "Badge Volcan : Auguste, à Cramois'Île (Cinnabar Island)", "ccs:kanto/cinnabar/blaine"),
+                new Badge("terre", "Badge Terre : Sandra, à Jadielle (Viridian City)", "ccs:kanto/viridian/clair")));
     }
 
     /** Le dresseur {@code id}, ou {@code null}. */

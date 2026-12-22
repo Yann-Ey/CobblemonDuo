@@ -1,0 +1,23 @@
+'Soleil et Chlorophylle, avec Par Ici pour protéger ceux qui attaquent.';
+v.pokeball = 'love_ball';
+t.level = math.max(v.min_level, q.player.party.highest_level);
+
+t.level < 35 ? {
+	v.loop_count = 4;
+	return q.array(
+		'vulpix ability=drought nature=timid held_item=cobblemon:oran_berry moves=ember,willowisp,helpinghand,protect',
+		'oddish ability=chlorophyll nature=modest held_item=cobblemon:eviolite moves=megadrain,acid,sleeppowder,protect',
+		'bellsprout ability=chlorophyll nature=adamant held_item=cobblemon:eviolite moves=razorleaf,acid,sleeppowder,protect',
+		'exeggcute ability=chlorophyll nature=modest held_item=cobblemon:oran_berry moves=megadrain,confusion,sleeppowder,protect'
+	);
+};
+
+v.loop_count = 6;
+return q.array(
+	'ninetales ability=drought nature=timid held_item=cobblemon:focus_sash moves=heatwave,solarbeam,willowisp,protect',
+	'venusaur ability=chlorophyll nature=modest held_item=cobblemon:life_orb moves=sludgebomb,energyball,earthpower,sleeppowder',
+	'vileplume ability=effectspore nature=calm held_item=cobblemon:sitrus_berry moves=followme,sludgebomb,gigadrain,moonblast',
+	'lilligant ability=chlorophyll nature=timid held_item=cobblemon:miracle_seed moves=energyball,pollenpuff,sleeppowder,protect',
+	'victreebel ability=chlorophyll nature=modest held_item=cobblemon:black_sludge moves=weatherball,sludgebomb,energyball,protect',
+	'tangrowth ability=regenerator nature=relaxed held_item=cobblemon:assault_vest moves=powerwhip,knockoff,sludgebomb,rockslide'
+);
