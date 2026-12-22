@@ -23,7 +23,12 @@ Deux séries, mêmes réglages : 73 à 37, puis 102 à 82. **Total : 175 à 119,
 
 Environ 37 combats par équipe : trop peu pour conclure équipe par équipe, mais `vent` et `soleil` sont les premières à regarder pour améliorer la coordination. La mesure oppose deux IA, elle ne dit pas la difficulté ressentie par un joueur.
 
-## À faire dans un vrai jeu
-- [ ] Un combat complet avec `/duo dresseur pluie` : choix des cibles, animations, départ du dresseur.
+## Vu dans un vrai jeu (22/12/2026, un joueur, client sous Linux sans écran)
+- [x] Menu `/duo` lisible en français.
+- [x] Combat complet contre Hélios en duo : choix des attaques, des cibles et des remplaçants, fin du combat, départ du dresseur.
+- [x] Chaque dresseur a sa tenue et fait face au joueur. Les deux étaient faux avant cet essai (peluche, corps de profil).
+- [x] Un Pokémon sauvage reste en 1 contre 1.
+
+## Pas encore vu
 - [ ] Un duel entre deux vrais joueurs.
-- [ ] La difficulté ressentie.
+- [ ] La difficulté ressentie par un vrai joueur, et le son.

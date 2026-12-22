@@ -1,0 +1,61 @@
+{
+  "name": "cobblemonduo:trainer",
+  "order": 0,
+  "variations": [
+    {
+      "aspects": [],
+      "poser": "cobblemon:standard",
+      "model": "cobblemon:trainer.geo",
+      "texture": "cobblemonduo:textures/npcs/trainer/default.png",
+      "layers": []
+    },
+    {
+      "aspects": [
+        "pluie"
+      ],
+      "texture": "cobblemonduo:textures/npcs/trainer/pluie.png"
+    },
+    {
+      "aspects": [
+        "soleil"
+      ],
+      "texture": "cobblemonduo:textures/npcs/trainer/soleil.png"
+    },
+    {
+      "aspects": [
+        "sable"
+      ],
+      "texture": "cobblemonduo:textures/npcs/trainer/sable.png"
+    },
+    {
+      "aspects": [
+        "distorsion"
+      ],
+      "texture": "cobblemonduo:textures/npcs/trainer/distorsion.png"
+    },
+    {
+      "aspects": [
+        "vent"
+      ],
+      "texture": "cobblemonduo:textures/npcs/trainer/vent.png"
+    },
+    {
+      "aspects": [
+        "seisme"
+      ],
+      "texture": "cobblemonduo:textures/npcs/trainer/seisme.png"
+    },
+    {
+      "aspects": [
+        "bouclier"
+      ],
+      "texture": "cobblemonduo:textures/npcs/trainer/bouclier.png"
+    },
+    {
+      "aspects": [
+        "patron"
+      ],
+      "texture": "cobblemonduo:textures/npcs/trainer/patron.png"
+    }
+  ]
+}
