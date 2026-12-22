@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Cobblemon Duo",
   "description": "Tous les combats de dresseurs et de joueurs en 2 contre 2, avec l'IA de Pokémon Run and Bun et une vraie coordination entre les deux Pokémon du dresseur.",
+  "icon": "assets/cobblemonduo/icon.png",
   "authors": ["Yann-Ey"],
   "contact": { "sources": "https://github.com/Yann-Ey/CobblemonDuo" },
   "license": "All-Rights-Reserved",
