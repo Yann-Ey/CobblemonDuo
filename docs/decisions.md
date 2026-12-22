@@ -22,3 +22,4 @@
 - Chaque champion a deux équipes de duo : 4 Pokémon sous le niveau 35, 6 ensuite. Le Conseil des 4, les rivaux et les dresseurs des routes gardent les équipes du mod des villes.
 - Le réglage « classic » du mod des villes remet ses équipes des jeux d'origine.
 - Un Pokémon reçu par échange peut dépasser la limite : les champions montent alors à son niveau.
+- La touche de combat de Cobblemon (R) est libérée toute seule au lancement : les raccourcis d'autres mods (Iris, JEI…) restés par défaut dessus sont retirés.

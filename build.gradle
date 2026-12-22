@@ -29,9 +29,12 @@ sourceSets {
 }
 
 loom {
+    splitEnvironmentSourceSets()
+
     mods {
         "cobblemonduo" {
             sourceSet sourceSets.main
+            sourceSet sourceSets.client
         }
         "cobblemonduo-gametest" {
             sourceSet sourceSets.gametest
