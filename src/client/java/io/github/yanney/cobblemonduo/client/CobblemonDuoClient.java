@@ -7,5 +7,6 @@ public final class CobblemonDuoClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         BattleKey.register();
+        BrollMarks.register();
     }
 }

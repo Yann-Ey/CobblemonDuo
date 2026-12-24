@@ -23,3 +23,4 @@
 - Le réglage « classic » du mod des villes remet ses équipes des jeux d'origine.
 - Un Pokémon reçu par échange peut dépasser la limite : les champions montent alors à son niveau.
 - La touche de combat de Cobblemon (R) est libérée toute seule au lancement : les raccourcis d'autres mods (Iris, JEI…) restés par défaut dessus sont retirés.
+- Les grands moments de la partie sont annoncés au mod B-roll s'il est installé (`BrollMarks`, côté client), pour les repères et les plans extérieurs ; ni paquet réseau ni dépendance en plus.

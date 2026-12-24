@@ -21,5 +21,6 @@
   "message.cobblemonduo.champion": "Tu es le Maître de la Ligue !",
   "message.cobblemonduo.cap": "Ta limite de niveau : %s",
   "message.cobblemonduo.no_cap": "Limite de niveau désactivée",
-  "message.cobblemonduo.no_gyms": "Aucune arène : installe Cobblemon Cities & Structures pour l'aventure."
+  "message.cobblemonduo.no_gyms": "Aucune arène : installe Cobblemon Cities & Structures pour l'aventure.",
+  "broll.cobblemonduo.badge": "Badge gagné, limite niveau %s"
 }
