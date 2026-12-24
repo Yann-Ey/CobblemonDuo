@@ -21,5 +21,6 @@
   "message.cobblemonduo.champion": "You are the League Champion!",
   "message.cobblemonduo.cap": "Your level cap: %s",
   "message.cobblemonduo.no_cap": "Level cap disabled",
-  "message.cobblemonduo.no_gyms": "No gyms: install Cobblemon Cities & Structures for the adventure."
+  "message.cobblemonduo.no_gyms": "No gyms: install Cobblemon Cities & Structures for the adventure.",
+  "broll.cobblemonduo.badge": "Badge won, level cap %s"
 }
