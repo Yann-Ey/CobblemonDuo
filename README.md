@@ -26,3 +26,7 @@ Les villes de Kanto apparaissent dans le monde. Tes Pokémon s'arrêtent au nive
 
 ## Développer
 Lire `AGENTS.md`, `docs/conception.md`, `docs/decisions.md`, `docs/pitfalls.md` et `docs/tests.md`.
+
+## Logo
+
+Posipi et Négapi, oreilles croisées, photographiés dans le jeu avec le Studio photo de [BrollStudio](https://github.com/Yann-Ey/BrollStudio). Leurs modèles viennent de [Cobblemon](https://modrinth.com/mod/cobblemon), sous licence [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/deed.fr) : pas d'usage commercial du logo.
