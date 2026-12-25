@@ -22,10 +22,12 @@ import com.cobblemon.mod.common.entity.npc.NPCBattleActor;
 import com.cobblemon.mod.common.entity.npc.NPCEntity;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import io.github.yanney.cobblemonduo.CobblemonDuo;
+import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -145,6 +147,21 @@ public class DuoGameTest implements FabricGameTest {
         ServerPlayer one = player(helper, new BlockPos(1, 1, 4), TEAM);
         ServerPlayer two = player(helper, new BlockPos(6, 1, 4), TEAM);
         expectType(helper, BattleBuilder.INSTANCE.pvp1v1(one, two), one, BattleTypes.INSTANCE.getDOUBLES().getName());
+        SimulatedPlayer.leave(one);
+        SimulatedPlayer.leave(two);
+        helper.succeed();
+    }
+
+    /** Un défi lancé par la roue envoie son format par le réseau : ses objets ne sont plus ceux de Cobblemon. */
+    @GameTest(template = EMPTY_STRUCTURE, batch = "challenge")
+    public void challengesFromTheWheelAreDoubles(GameTestHelper helper) {
+        floor(helper);
+        ServerPlayer one = player(helper, new BlockPos(1, 1, 4), TEAM);
+        ServerPlayer two = player(helper, new BlockPos(6, 1, 4), TEAM);
+        RegistryFriendlyByteBuf network = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+        BattleFormat received = BattleFormat.Companion.loadFromBuffer(BattleFormat.Companion.getGEN_9_SINGLES().saveToBuffer(network));
+        expectType(helper, BattleBuilder.INSTANCE.pvp1v1(one, two, null, null, received), one,
+                BattleTypes.INSTANCE.getDOUBLES().getName());
         SimulatedPlayer.leave(one);
         SimulatedPlayer.leave(two);
         helper.succeed();

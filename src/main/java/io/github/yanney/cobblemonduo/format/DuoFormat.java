@@ -20,7 +20,9 @@ public final class DuoFormat {
      * Les règles du format demandé (niveau imposé, clauses…) sont gardées.</p>
      */
     public static BattleFormat choose(BattleFormat format, BattleSide side1, BattleSide side2) {
-        if (format.getBattleType() != BattleTypes.INSTANCE.getSINGLES() || !ready(side1) || !ready(side2)) {
+        // Par le nom : le format d'un défi arrive par le réseau, son type est un autre objet que celui de Cobblemon.
+        boolean singles = format.getBattleType().getName().equals(BattleTypes.INSTANCE.getSINGLES().getName());
+        if (!singles || !ready(side1) || !ready(side2)) {
             return format;
         }
         boolean trainer = side1.getActors()[0].getType() == ActorType.NPC || side2.getActors()[0].getType() == ActorType.NPC;

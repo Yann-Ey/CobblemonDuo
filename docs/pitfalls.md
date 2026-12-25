@@ -38,3 +38,4 @@ Annuler `EXPERIENCE_GAINED_EVENT_PRE` au lieu de mettre l'expérience à zéro :
 
 ## Loom et Lithostitched
 Lithostitched 1.8 déclare ses accès au format « classTweaker v2 » : il faut Loom 1.16 ou plus (ici 1.17.21, avec Gradle 9.5). Sa bibliothèque apollib est imbriquée, donc à ajouter à la main en dev.
+- **Format d’un défi entre joueurs** : il arrive par le réseau, donc comparer le nom du type de combat, jamais l’objet (`==`).
