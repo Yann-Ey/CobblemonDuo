@@ -26,6 +26,8 @@ with zipfile.ZipFile(jars[0]) as jar:
                 source = jar.read(cls + '.class').decode('latin-1') if cls + '.class' in names else ''
                 if 'remap' in source and re.search(r'com/cobblemon', source) and cls not in refmap:
                     continue  # vise Cobblemon (remap = false) : pas de refmap
+                if refmap_name is None and re.search(r'(field|method)_\d+', source):
+                    continue  # Loom 1.17 n'écrit plus de refmap : la traduction est directement dans la classe
                 if cls not in refmap:
                     errors.append(f"{config_name} : {mixin} absent du refmap {refmap_name}")
 for e in errors:
