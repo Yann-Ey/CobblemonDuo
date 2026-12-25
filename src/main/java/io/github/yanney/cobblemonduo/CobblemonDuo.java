@@ -33,6 +33,7 @@ public final class CobblemonDuo implements ModInitializer {
         TrainerBattles.register();
         Adventure.register();
         DuoCommand.register();
+        PlayerSaves.register();
         LOGGER.info("Cobblemon Duo chargé.");
     }
 }
