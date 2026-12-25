@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "io.github.yanney.cobblemonduo.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["MinecraftServerAccessor", "AIBattleActorMixin", "BattleActorMixin", "BattleRegistryMixin", "EmptyPokeBallEntityMixin"],
+  "mixins": ["AIBattleActorMixin", "BattleActorMixin", "BattleRegistryMixin", "EmptyPokeBallEntityMixin"],
   "injectors": { "defaultRequire": 1 }
 }
