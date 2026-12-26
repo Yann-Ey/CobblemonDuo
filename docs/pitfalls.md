@@ -39,3 +39,11 @@ Annuler `EXPERIENCE_GAINED_EVENT_PRE` au lieu de mettre l'expérience à zéro :
 ## Loom et Lithostitched
 Lithostitched 1.8 déclare ses accès au format « classTweaker v2 » : il faut Loom 1.16 ou plus (ici 1.17.21, avec Gradle 9.5). Sa bibliothèque apollib est imbriquée, donc à ajouter à la main en dev.
 - **Format d’un défi entre joueurs** : il arrive par le réseau, donc comparer le nom du type de combat, jamais l’objet (`==`).
+
+## Enregistrement toutes les 30 s (2026-12-25)
+- Minecraft n'enregistre les joueurs que toutes les 5 min, mais les blocs et coffres en continu. `PlayerSaves` enregistre donc les joueurs toutes les 30 s, comme Cobblemon ses équipes.
+- Les fichiers sont écrits hors du fil du jeu : sur le PC de Yann, `PlayerList.saveAll()` y prenait 41 ms en général, une fois 1,1 s. Attendre la fin de l'écriture (`writing.join()`) avant que Minecraft n'écrive les mêmes.
+- Ne pas appeler `saveEverything` à la place : il réécrit aussi les entités et les chunks.
+- En solo, l'inventaire de l'hôte est relu dans `level.dat`, pas dans `playerdata`.
+- Restent à 5 min : succès, statistiques, objets posés au sol et autres entités. Mettre le jeu en pause en solo enregistre tout.
+- Duo et Soul Link sont dans le même profil : Duo laisse Soul Link enregistrer.
