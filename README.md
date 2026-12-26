@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" width="256" alt="Logo de Cobblemon Duo">
+</p>
+
 # Cobblemon Duo
 
 Les combats contre les dresseurs et entre joueurs se jouent en 2 contre 2, contre une IA façon Pokémon Run and Bun dont les deux Pokémon se coordonnent. Les Pokémon sauvages restent en 1 contre 1.
